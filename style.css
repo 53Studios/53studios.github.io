@@ -606,6 +606,23 @@ a { color: inherit; }
 .game-play:active { transform: scale(.96); }
 .game-play span { font-size: .7rem; }
 
+.project-status {
+  margin-top: auto;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, .78);
+  color: var(--ink-soft);
+  font-weight: 800;
+  font-size: .8rem;
+  letter-spacing: .04em;
+}
+.project-status.durum-yayinda { background: var(--ink); color: #fff; }
+.project-status.durum-gelistirme { background: rgba(255, 214, 107, .6); color: #7A5B00; }
+
 /* ---------- özellikler ---------- */
 
 .feature-grid {
