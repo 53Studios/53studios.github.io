@@ -1,6 +1,6 @@
 /* ============================================================
    53 Studios · script.js
-   Küçük etkileşimler, büyük gülümsemeler.
+   Navigation, reveal animations, marquee, contact form.
    ============================================================ */
 
 (() => {
@@ -8,11 +8,11 @@
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- yıl ---------- */
+  /* ---------- year ---------- */
   const yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-  /* ---------- mobil menü ---------- */
+  /* ---------- mobile menu ---------- */
   const navToggle = document.getElementById('nav-toggle');
   const siteNav = document.getElementById('site-nav');
 
@@ -20,13 +20,13 @@
     const closeNav = () => {
       siteNav.classList.remove('is-open');
       navToggle.setAttribute('aria-expanded', 'false');
-      navToggle.setAttribute('aria-label', 'Menüyü aç');
+      navToggle.setAttribute('aria-label', 'Open menu');
     };
 
     navToggle.addEventListener('click', () => {
       const isOpen = siteNav.classList.toggle('is-open');
       navToggle.setAttribute('aria-expanded', String(isOpen));
-      navToggle.setAttribute('aria-label', isOpen ? 'Menüyü kapat' : 'Menüyü aç');
+      navToggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
     });
 
     siteNav.addEventListener('click', (event) => {
@@ -38,7 +38,7 @@
     });
   }
 
-  /* ---------- kaydırınca beliren bölümler ---------- */
+  /* ---------- scroll reveal ---------- */
   const revealEls = document.querySelectorAll('.reveal');
 
   if (prefersReducedMotion || !('IntersectionObserver' in window)) {
@@ -58,122 +58,133 @@
     revealEls.forEach((el) => observer.observe(el));
   }
 
-  /* ---------- dekoratif ribbon ---------- */
+  /* ---------- marquee ribbon ---------- */
   const ribbonTrack = document.getElementById('ribbon-track');
   if (ribbonTrack) {
-    const words = ['🎮 oyun', '✨ öğrenme', '🎈 eğlence', '🧩 merak', '🌈 hayal', '💛 sevgi'];
+    const words = [
+      'indie game dev',
+      'flutter',
+      'kotlin',
+      'html5',
+      'arcade',
+      'rpg',
+      'word games',
+      'offline first',
+      'android + web',
+      'ship it'
+    ];
     const copy = words.map((word) => `<span>${word}</span>`).join('');
-    ribbonTrack.innerHTML = copy + copy + copy + copy;
+    ribbonTrack.innerHTML = copy + copy;
   }
 
-  /* ---------- maskot ---------- */
-  const mascot = document.getElementById('mascot');
-  const speech = document.getElementById('speech');
-  const artWrap = mascot ? mascot.closest('.hero-art-wrap') : null;
-  const confettiColors = ['#7ED9C3', '#FFD66B', '#FFB7A5', '#8EC9FF', '#C9B6FF', '#FF8A7A'];
-  const messages = [
-    'Merhaba! Oynamaya hazır mısın? 🎈',
-    'Bugün yeni bir şey öğrenmek için harika bir gün! 🌟',
-    'Birlikte bir oyun tasarlayalım mı? 🎮',
-    'Kıkırdamak en sevdiğim şey! 😄',
-    'Aşağıda bir bilmece var, denemek ister misin? 🔍',
-    'Küçük adımlarla büyük keşifler! 🚀'
-  ];
+  /* ---------- active nav highlight ---------- */
+  const navLinks = [...document.querySelectorAll('.nav-list a[href^="#"]')];
+  const sections = navLinks
+    .map((link) => document.querySelector(link.getAttribute('href')))
+    .filter(Boolean);
 
-  let speechTimer;
-  let lastMessage = -1;
-
-  function burstConfetti() {
-    if (!artWrap || prefersReducedMotion) return;
-
-    for (let i = 0; i < 14; i += 1) {
-      const piece = document.createElement('span');
-      piece.className = 'confetti';
-      piece.style.left = `${35 + Math.random() * 30}%`;
-      piece.style.top = `${30 + Math.random() * 25}%`;
-      piece.style.background = confettiColors[i % confettiColors.length];
-      piece.style.setProperty('--dx', `${(Math.random() - 0.5) * 260}px`);
-      piece.style.setProperty('--dy', `${80 + Math.random() * 180}px`);
-      piece.style.setProperty('--rot', `${(Math.random() - 0.5) * 720}deg`);
-      if (Math.random() > 0.5) piece.style.borderRadius = '50%';
-
-      artWrap.appendChild(piece);
-      piece.addEventListener('animationend', () => piece.remove(), { once: true });
-    }
+  if (sections.length && 'IntersectionObserver' in window) {
+    const sectionObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          navLinks.forEach((link) => {
+            link.classList.toggle('is-current', link.getAttribute('href') === `#${entry.target.id}`);
+          });
+        });
+      },
+      { rootMargin: '-45% 0px -50% 0px' }
+    );
+    sections.forEach((section) => sectionObserver.observe(section));
   }
 
-  if (mascot && speech) {
-    mascot.addEventListener('click', () => {
-      let index = Math.floor(Math.random() * messages.length);
-      if (messages.length > 1 && index === lastMessage) index = (index + 1) % messages.length;
-      lastMessage = index;
+  /* ---------- hero stat counters ---------- */
+  const statEls = document.querySelectorAll('[data-count]');
 
-      speech.textContent = messages[index];
-      speech.hidden = false;
-      speech.classList.remove('pop');
-      void speech.offsetWidth;
-      speech.classList.add('pop');
+  if (statEls.length && !prefersReducedMotion && 'IntersectionObserver' in window) {
+    const statObserver = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
 
-      clearTimeout(speechTimer);
-      speechTimer = window.setTimeout(() => {
-        speech.hidden = true;
-      }, 3600);
+          const el = entry.target;
+          const target = Number(el.dataset.count) || 0;
+          const duration = 700;
+          const start = performance.now();
 
-      mascot.classList.remove('boing');
-      void mascot.offsetWidth;
-      mascot.classList.add('boing');
+          const step = (now) => {
+            const progress = Math.min((now - start) / duration, 1);
+            el.textContent = String(Math.round(target * (1 - Math.pow(1 - progress, 3))));
+            if (progress < 1) requestAnimationFrame(step);
+          };
 
-      burstConfetti();
+          requestAnimationFrame(step);
+          obs.unobserve(el);
+        });
+      },
+      { threshold: 0.6 }
+    );
+    statEls.forEach((el) => statObserver.observe(el));
+  }
+
+  /* ---------- contact form ---------- */
+  const form = document.getElementById('contact-form');
+  const statusEl = document.getElementById('form-status');
+
+  if (form) {
+    const MAIL_TO = 'hello.53studios@gmail.com';
+
+    const setStatus = (message, isError) => {
+      if (!statusEl) return;
+      statusEl.textContent = message;
+      statusEl.classList.toggle('is-error', Boolean(isError));
+    };
+
+    const markField = (input, invalid) => {
+      const field = input.closest('.field');
+      if (field) field.classList.toggle('is-error', invalid);
+    };
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+
+      const name = form.querySelector('#cf-name');
+      const email = form.querySelector('#cf-email');
+      const subject = form.querySelector('#cf-subject');
+      const message = form.querySelector('#cf-message');
+
+      const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
+      const nameValid = name.value.trim().length > 1;
+      const messageValid = message.value.trim().length > 4;
+
+      markField(name, !nameValid);
+      markField(email, !emailValid);
+      markField(message, !messageValid);
+
+      if (!nameValid || !emailValid || !messageValid) {
+        setStatus('Please fill in every field with a valid value.', true);
+        return;
+      }
+
+      const body = [
+        `Name: ${name.value.trim()}`,
+        `Email: ${email.value.trim()}`,
+        '',
+        message.value.trim()
+      ].join('\n');
+
+      const href = `mailto:${MAIL_TO}?subject=${encodeURIComponent(subject.value)}&body=${encodeURIComponent(body)}`;
+
+      setStatus('Opening your email client…', false);
+      window.location.href = href;
+
+      window.setTimeout(() => {
+        setStatus(`If nothing opened, email ${MAIL_TO} directly.`, false);
+      }, 1600);
     });
-  }
 
-  /* ---------- bilmece köşesi ---------- */
-  const riddles = [
-    { q: 'Rengârenk kanatlarım var, çiçekten çiçeğe uçarım. Nedir?', a: 'Kelebek 🦋' },
-    { q: 'Evim sırtımda, yavaş yavaş yürürüm. Nedir?', a: 'Kaplumbağa 🐢' },
-    { q: 'Gökyüzünde parlarım, geceleri yol gösteririm. Nedir?', a: 'Yıldız ⭐' },
-    { q: 'Havada süzülürüm, ipim senin elinde. Nedir?', a: 'Uçurtma 🪁' },
-    { q: 'Kırmızıyım, yuvarlağım, salataya da girerim. Nedir?', a: 'Domates 🍅' },
-    { q: 'Sabah erkenden öterim, herkesi uyandırırım. Nedir?', a: 'Horoz 🐓' },
-    { q: 'Yağmur yağdığında açılırım, güneş çıkınca kapanırım. Nedir?', a: 'Şemsiye ☂️' },
-    { q: 'Dört ayağım var, kuyruğum sallanır, kemikleri çok severim. Nedir?', a: 'Köpek 🐶' },
-    { q: 'İki tekerleğim var, pedal çevirirsin. Nedir?', a: 'Bisiklet 🚲' },
-    { q: 'Maymunlar çok sever, kabuğumu soyarım. Nedir?', a: 'Muz 🍌' },
-    { q: 'Küçüğüm, tüylüyüm, "miyav" derim. Nedir?', a: 'Kedi 🐱' },
-    { q: 'Ne kadar çok alırsam o kadar büyürüm. Nedir?', a: 'Bilgi 📚' }
-  ];
-
-  const riddleQuestion = document.getElementById('riddle-question');
-  const riddleAnswer = document.getElementById('riddle-answer');
-  const riddleNew = document.getElementById('riddle-new');
-  const riddleShow = document.getElementById('riddle-show');
-  let currentRiddle = -1;
-
-  function pickRiddle() {
-    if (!riddles.length) return;
-
-    let index = Math.floor(Math.random() * riddles.length);
-    if (riddles.length > 1 && index === currentRiddle) index = (index + 1) % riddles.length;
-    currentRiddle = index;
-
-    if (riddleQuestion) riddleQuestion.textContent = riddles[index].q;
-    if (riddleAnswer) {
-      riddleAnswer.textContent = '';
-      riddleAnswer.classList.remove('is-shown');
-    }
-    if (riddleShow) riddleShow.disabled = false;
-  }
-
-  if (riddleQuestion && riddleAnswer && riddleNew && riddleShow) {
-    pickRiddle();
-
-    riddleNew.addEventListener('click', pickRiddle);
-
-    riddleShow.addEventListener('click', () => {
-      if (currentRiddle < 0) return;
-      riddleAnswer.textContent = `Cevap: ${riddles[currentRiddle].a}`;
-      riddleAnswer.classList.add('is-shown');
-      riddleShow.disabled = true;
+    form.addEventListener('input', (event) => {
+      if (event.target.matches('input, textarea')) markField(event.target, false);
     });
   }
 })();

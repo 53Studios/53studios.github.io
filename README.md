@@ -1,57 +1,65 @@
-# 53 Studios · çocuk oyunları sitesi
+# 53 Studios — indie game developer site
 
-Çocuk oyunları ve eğitici oyunlar için hazırlanmış, tek sayfalık, sevimli bir tanıtım ve oyun sitesi.
+Portfolio and release site for **53 Studios**, an independent game developer. English, dark theme, single static page — no build step, no framework.
 
-**Canlı site:** <https://53studios.github.io/53studios-site/>
+**Live site:** <https://53studios.github.io/>
 
-## Dosyalar
+## Files
 
-- `index.html` · sayfanın içeriği
-- `style.css` · renkler, yazı tipleri, tasarım
-- `script.js` · mobil menü, maskot, bilmece köşesi
-- `games.js` · oynanabilir mini oyunlar
-- `assets/favicon.svg` · sekme simgesi
+| File | Purpose |
+| --- | --- |
+| `index.html` | The main site: hero, games, tech, about, roadmap, contact |
+| `site.css` | Styles for the main site (dark theme) |
+| `script.js` | Mobile menu, scroll reveal, marquee, counters, contact form |
+| `style.css` | Original light theme — still used by the browser game hub |
+| `oyunlar.html` | Browser game hub (Turkish), uses `style.css` + `oyun-merkezi.css` |
+| `oyun-merkezi.css` / `oyun-merkezi.js` | Game hub layout and the mini-game library |
+| `games.js` | Mini games from the previous version of the landing page (kept for reference) |
+| `assets/` | Game key art, cover images, favicon |
+| `surumler/` | Android builds (APK) offered for download |
+| `metro/`, `mino/` | Playable browser builds of the shipped games |
 
-## Oynanabilir oyunlar
+## Sections
 
-- **Sayı Ormanı** · hayvanları say, doğru sayıyı seç
-- **Renk Diyarı** · renkleri tanı ve karıştır
-- **Harf Balonu** · eksik harfi tamamla
-- **Yıldız Kaşifi** · hafıza kartlarını eşleştir
-- **Mantık Bahçesi** · sıradaki deseni bul
-- **Masal Kutusu** · kahramanını seç, kendi masalını oluştur
+1. **Hero** — positioning, stats and a showcase card for the latest build
+2. **Games** — Metro Kaçamağı, Krazgard Online RPG, Mino ile Kelime Adası, plus the unannounced next title
+3. **Tech** — engines, languages, backend and shipping toolchain
+4. **About** — solo-developer profile and quick facts panel
+5. **Roadmap** — shipped / in progress / planned work
+6. **Contact** — form that opens the visitor's email client, plus a direct address
 
-## Hemen aç
+## Open it locally
 
-`index.html` dosyasına çift tıkla; site tarayıcında açılır. Sunucu gerekmez.
+Double-click `index.html`. No server required.
 
-## Yayınlama
+## Publish
 
-Site şu anda **GitHub Pages** üzerinde ücretsiz yayında:
+Push to GitHub and GitHub Pages republishes in a few minutes.
 
-- Depo: <https://github.com/53Studios/53studios-site>
-- Adres: <https://53studios.github.io/53studios-site/>
+- Repo: <https://github.com/53Studios/53studios.github.io>
+- Address: <https://53studios.github.io/> (the repo name makes it the site root)
 
-Güncelleme yapmak için dosyaları depoya yüklemen yeterli; GitHub Pages birkaç dakika içinde yeni sürümü yayınlar.
+## Customise
 
-## 53studios.com.tr alan adı hakkında
+- **Copy:** edit `index.html` — all text lives there
+- **Colors:** `:root` at the top of `site.css`
+- **Fonts:** the Google Fonts link in `index.html`
+- **Games:** the four `article.game-card` blocks in `index.html`
+- **Roadmap:** the `li.tl-item` entries — `is-done`, `is-active` or plain for planned
+- **Email:** `hello.53studios@gmail.com` appears twice in `index.html` and once in `script.js` (`MAIL_TO`)
 
-Alan adı (domain) **ücretsiz değildir**; hosting ücretsiz olabilir ama `53studios.com.tr` adresini bir kayıt firmasından (örneğin nic.tr yetkili firmalarından) satın alman gerekir.
+## Contact form note
 
-Yol haritası:
+The site is fully static, so the form validates in the browser and then opens the visitor's mail app with the message pre-filled. There is no server-side delivery.
 
-1. `53studios.com.tr` alan adını satın al.
-2. GitHub depoda `Settings → Pages → Custom domain` bölümüne alan adını yaz.
-3. Alan adı sağlayıcında DNS kayıtlarını GitHub Pages'e yönlendir (GitHub'ın verdiği A ve CNAME kayıtları).
-4. HTTPS'i etkinleştir.
+## Custom domain
 
-## Kendine göre düzenle
+`53studios.com.tr` must be bought from a registrar (nic.tr authorised firms for `.tr`). Then:
 
-- **Metinler:** `index.html` içinde ara ve değiştir.
-- **Oyun kartları:** `index.html` içindeki `game-card` bölümleri.
-- **Renkler:** `style.css` dosyasının en üstündeki `:root` bölümü.
-- **Oyunlar:** `games.js` içindeki ilgili `start...` fonksiyonları.
-- **Bilmeceler ve maskot cümleleri:** `script.js` içindeki `riddles` ve `messages` listeleri.
-- **E-posta:** `index.html` içinde `merhaba@53studios.com.tr` adresini kendi adresinle değiştir.
+1. Repo **Settings → Pages → Custom domain** → enter the domain
+2. Point DNS at GitHub Pages using the A and CNAME records GitHub shows you
+3. Enable HTTPS
 
-Sevgiyle ve bolca kahkahayla. 💛
+## Roadmap on the site
+
+The roadmap section is plain HTML — add, remove or reword `li.tl-item` blocks freely. Change `is-done` → shipped, `is-active` → currently in progress, no class → planned.
