@@ -1,5 +1,5 @@
 /* ============================================================
-   53 Studios · script.js
+   53Studios · script.js
    Navigation, reveal animations, marquee, contact form.
    ============================================================ */
 

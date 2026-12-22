@@ -1,6 +1,6 @@
-# 53 Studios — indie game developer site
+# 53Studios — indie game developer site
 
-Portfolio and release site for **53 Studios**, an independent game developer. English, dark theme, single static page — no build step, no framework.
+Portfolio and release site for **53Studios**, an independent game developer. English, dark theme, single static page — no build step, no framework.
 
 **Live site:** <https://53studios.github.io/>
 
@@ -21,11 +21,11 @@ Portfolio and release site for **53 Studios**, an independent game developer. En
 
 ## Sections
 
-1. **Hero** — positioning, stats and a showcase card for the latest build
-2. **Games** — Metro Kaçamağı, Krazgard Online RPG, Mino ile Kelime Adası, plus the unannounced next title
+1. **Hero** — positioning, stats and a showcase card for the current build
+2. **Games** — Metro Kaçamağı (closed beta), Krazgard Online RPG (in development), Mino ile Kelime Adası (coming soon)
 3. **Tech** — engines, languages, backend and shipping toolchain
 4. **About** — solo-developer profile and quick facts panel
-5. **Roadmap** — shipped / in progress / planned work
+5. **Roadmap** — where each title stands: closed beta / coming soon / in development
 6. **Contact** — form that opens the visitor's email client, plus a direct address
 
 ## Open it locally
@@ -44,7 +44,7 @@ Push to GitHub and GitHub Pages republishes in a few minutes.
 - **Copy:** edit `index.html` — all text lives there
 - **Colors:** `:root` at the top of `site.css`
 - **Fonts:** the Google Fonts link in `index.html`
-- **Games:** the four `article.game-card` blocks in `index.html`
+- **Games:** the three `article.game-card` blocks in `index.html`
 - **Roadmap:** the `li.tl-item` entries — `is-done`, `is-active` or plain for planned
 - **Email:** `hello.53studios@gmail.com` appears twice in `index.html` and once in `script.js` (`MAIL_TO`)
 

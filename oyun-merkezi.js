@@ -1,5 +1,5 @@
 /* ============================================================
-   53 Studios · oyun-merkezi.js
+   53Studios · oyun-merkezi.js
    Oyun Merkezi: veri odaklı oyun kataloğu ve mini oyun motorları.
    Yeni oyun eklemek için CATALOG listesine bir kayıt ekle.
    ============================================================ */
@@ -500,7 +500,7 @@
     if (modal.hidden) lastFocused = document.activeElement;
 
     modalTitle.textContent = game.title;
-    modalCat.textContent = `${game.category} · 53 Studios`;
+    modalCat.textContent = `${game.category} · 53Studios`;
     modalIcon.textContent = game.icon;
     gameBody.innerHTML = '';
     modal.hidden = false;
