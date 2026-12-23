@@ -77,3 +77,14 @@ The site is fully static, so the form validates in the browser and then opens th
 ## Roadmap on the site
 
 The roadmap section is plain HTML — add, remove or reword `li.tl-item` blocks freely. Change `is-done` → shipped, `is-active` → currently in progress, no class → planned.
+
+## Working on this with an AI assistant
+
+This repo is designed so an assistant (ChatGPT, Claude, etc.) can edit it with no tooling:
+
+- **No build step.** Every page is plain HTML + CSS + vanilla JS. Edit a file, open `index.html` in a browser, done.
+- **One source per concern.** Main site = `index.html` + `site.css` + `script.js`. Browser game hub = `oyunlar.html` + `style.css` + `oyun-merkezi.css` + `oyun-merkezi.js`.
+- **Careful with shared files.** `style.css` is the legacy light theme still used by `oyunlar.html` and the mini-games. Changing it affects the hub, not the main site. Don't delete `games.js`, `oyun-merkezi.*`, `metro/`, `mino/` or `surumler/` — they are linked assets.
+- **Turkish is intentional in the hub.** `oyunlar.html` and the mini-games are Turkish; the main site is English.
+- **APK links update themselves** from `surumler/` (see above) — don't hard-code versions in the HTML by hand unless you mean to.
+- **Check before pushing:** open the page, watch the browser console for errors, and confirm images/APKs under `assets/` and `surumler/` still resolve.
