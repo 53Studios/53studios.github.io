@@ -127,6 +127,95 @@
     statEls.forEach((el) => statObserver.observe(el));
   }
 
+  /* ---------- latest APK links (auto-synced from GitHub) ----------
+     Files in /surumler are matched by prefix:
+       metro    → metro-kacamagi*.apk
+       krazgard → krazgard*.apk
+       mino     → mino*.apk
+     The newest version found becomes the download link, so a fresh
+     upload to GitHub shows up on the site without editing the HTML. */
+  const apkPrefixes = { metro: 'metro-kacamagi', krazgard: 'krazgard', mino: 'mino' };
+
+  if (document.querySelector('[data-apk]')) {
+    const API_URL = 'https://api.github.com/repos/53Studios/53studios.github.io/contents/surumler';
+    const CACHE_KEY = 'apk-list-v1';
+    const CACHE_TTL = 10 * 60 * 1000;
+
+    const versionParts = (name) => (name.match(/\d+/g) || []).map(Number);
+
+    const byNewest = (a, b) => {
+      const va = versionParts(a.name);
+      const vb = versionParts(b.name);
+      for (let i = 0; i < Math.max(va.length, vb.length); i += 1) {
+        const diff = (vb[i] || 0) - (va[i] || 0);
+        if (diff !== 0) return diff;
+      }
+      return b.name.localeCompare(a.name);
+    };
+
+    const applyApkList = (files) => {
+      Object.entries(apkPrefixes).forEach(([key, prefix]) => {
+        const matches = files.filter(
+          (file) => file.name.startsWith(prefix) && file.name.toLowerCase().endsWith('.apk')
+        );
+        if (!matches.length) return;
+
+        matches.sort(byNewest);
+        const latest = matches[0];
+        const version = versionParts(latest.name).join('.');
+        const mb = latest.size ? Math.max(1, Math.round(latest.size / 1048576)) : null;
+
+        document.querySelectorAll(`[data-apk="${key}"]`).forEach((el) => {
+          if (el.classList.contains('showcase-file')) {
+            el.textContent = `${prefix} · ${version ? `build ${version}` : 'latest build'}`;
+            return;
+          }
+
+          el.href = `surumler/${latest.name}`;
+
+          let badge = el.querySelector('.apk-ver');
+          if (!badge) {
+            badge = document.createElement('span');
+            badge.className = 'apk-ver';
+            el.insertBefore(badge, el.querySelector('[aria-hidden]') || null);
+          }
+          badge.textContent = version ? `v${version}` : mb ? `${mb} MB` : 'latest';
+          if (mb) el.title = `${latest.name} · ${mb} MB`;
+        });
+      });
+    };
+
+    const loadApkList = async () => {
+      try {
+        const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+        if (cached && Array.isArray(cached.files) && Date.now() - cached.t < CACHE_TTL) {
+          applyApkList(cached.files);
+          return;
+        }
+      } catch (_) { /* corrupted cache — refetch */ }
+
+      try {
+        const res = await fetch(API_URL, { headers: { Accept: 'application/vnd.github+json' } });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!Array.isArray(data)) return;
+
+        const files = data
+          .filter((item) => item.type === 'file')
+          .map((item) => ({ name: item.name, size: item.size || 0 }));
+
+        applyApkList(files);
+        try {
+          localStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), files }));
+        } catch (_) { /* storage full or blocked — fine */ }
+      } catch (_) {
+        /* offline or rate-limited: the static links stay in place */
+      }
+    };
+
+    loadApkList();
+  }
+
   /* ---------- contact form ---------- */
   const form = document.getElementById('contact-form');
   const statusEl = document.getElementById('form-status');

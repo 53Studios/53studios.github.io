@@ -10,7 +10,7 @@ Portfolio and release site for **53Studios**, an independent game developer. Eng
 | --- | --- |
 | `index.html` | The main site: hero, games, tech, about, roadmap, contact |
 | `site.css` | Styles for the main site (dark theme) |
-| `script.js` | Mobile menu, scroll reveal, marquee, counters, contact form |
+| `script.js` | Mobile menu, scroll reveal, marquee, counters, contact form, APK auto-sync |
 | `style.css` | Original light theme — still used by the browser game hub |
 | `oyunlar.html` | Browser game hub (Turkish), uses `style.css` + `oyun-merkezi.css` |
 | `oyun-merkezi.css` / `oyun-merkezi.js` | Game hub layout and the mini-game library |
@@ -38,6 +38,20 @@ Push to GitHub and GitHub Pages republishes in a few minutes.
 
 - Repo: <https://github.com/53Studios/53studios.github.io>
 - Address: <https://53studios.github.io/> (the repo name makes it the site root)
+
+## Uploading a new APK
+
+Drop the build into `surumler/` and push — the site picks it up automatically. No HTML edits needed.
+
+**File naming (prefix must match):**
+
+| Game | Prefix | Example |
+| --- | --- | --- |
+| Metro Kaçamağı | `metro-kacamagi` | `metro-kacamagi-v1.1.0.apk` |
+| Krazgard Online RPG | `krazgard` | `krazgard-v0.4.0.apk` |
+| Mino ile Kelime Adası | `mino` | `mino-ile-kelime-adasi-v1.1.0.apk` |
+
+The page asks GitHub for the folder listing, compares the version numbers and points the download button at the highest one (result is cached for 10 minutes in the browser). If the request fails, the last static link keeps working.
 
 ## Customise
 
