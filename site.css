@@ -1,5 +1,5 @@
 /* ============================================================
-   53 Studios · site.css
+   53Studios · site.css
    Independent game developer portfolio (dark theme).
    ============================================================ */
 
@@ -13,7 +13,7 @@
 
   --ink: #EEF1F7;
   --ink-soft: #98A1B3;
-  --ink-faint: #6C7689;
+  --ink-faint: #9BA6BC;
 
   --mint: #7ED9C3;
   --mint-deep: #3FB39A;
@@ -968,6 +968,7 @@ a { color: inherit; }
   padding: 13px 15px;
   border-radius: 13px;
   border: 1px solid var(--line-strong);
+  border-color: #778398;
   background: rgba(11, 13, 18, .7);
   color: var(--ink);
   font-family: var(--font-body);
@@ -1136,3 +1137,27 @@ a { color: inherit; }
   .reveal { opacity: 1; translate: 0 0; }
   .ribbon-track { animation: none; }
 }
+
+[hidden] { display: none !important; }
+.reveal:focus-within { opacity: 1; translate: none; transition: none; }
+.motion-toggle {
+  display: block;
+  margin: 0 auto 12px;
+  padding: 8px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  color: var(--ink-soft);
+  background: var(--surface);
+  cursor: pointer;
+}
+.paused *, .paused *::before, .paused *::after { animation-play-state: paused !important; }
+@media (max-width: 900px) {
+  .site-nav { max-height: calc(100dvh - 100px); overflow-y: auto; }
+}
+@media (max-width: 400px) {
+  .showcase-meta { flex-wrap: wrap; gap: 8px; }
+  .field input, .field select, .field textarea { min-width: 0; font-size: 1rem; }
+  .form-alt { overflow-wrap: anywhere; }
+  .footer-nav a { padding-block: 6px; }
+}
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

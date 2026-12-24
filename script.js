@@ -33,8 +33,18 @@
       if (event.target.closest('a')) closeNav();
     });
 
+    if (document.querySelector('.site-header .site-nav') && document.querySelector('.hero-art')) {
+      document.addEventListener('focusin', (event) => {
+        if (!siteNav.contains(event.target) && event.target !== navToggle) closeNav();
+      });
+      window.matchMedia('(max-width: 900px)').addEventListener('change', closeNav);
+    }
+
     document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') closeNav();
+      if (event.key === 'Escape' && siteNav.classList.contains('is-open')) {
+        closeNav();
+        navToggle.focus();
+      }
     });
   }
 
@@ -61,6 +71,14 @@
   /* ---------- marquee ribbon ---------- */
   const ribbonTrack = document.getElementById('ribbon-track');
   if (ribbonTrack) {
+    const toggle = document.querySelector('.motion-toggle');
+    if (toggle && !prefersReducedMotion) {
+      toggle.hidden = false;
+      toggle.addEventListener('click', () => {
+        const paused = document.body.classList.toggle('paused');
+        toggle.textContent = paused ? 'Resume animations' : 'Pause animations';
+      });
+    }
     const words = [
       'indie game dev',
       'flutter',
@@ -89,7 +107,10 @@
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
           navLinks.forEach((link) => {
-            link.classList.toggle('is-current', link.getAttribute('href') === `#${entry.target.id}`);
+            const current = link.hash === '#' + entry.target.id;
+            link.classList.toggle('is-current', current);
+            if (current) link.setAttribute('aria-current', 'location');
+            else link.removeAttribute('aria-current');
           });
         });
       },
@@ -221,6 +242,8 @@
   const statusEl = document.getElementById('form-status');
 
   if (form) {
+    form.hidden = false;
+    form.noValidate = true;
     const MAIL_TO = 'hello.53studios@gmail.com';
 
     const setStatus = (message, isError) => {
@@ -230,6 +253,7 @@
     };
 
     const markField = (input, invalid) => {
+      input.setAttribute('aria-invalid', String(invalid));
       const field = input.closest('.field');
       if (field) field.classList.toggle('is-error', invalid);
     };
@@ -242,7 +266,7 @@
       const subject = form.querySelector('#cf-subject');
       const message = form.querySelector('#cf-message');
 
-      const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
+      const emailValid = email.validity.valid && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
       const nameValid = name.value.trim().length > 1;
       const messageValid = message.value.trim().length > 4;
 
@@ -251,7 +275,10 @@
       markField(message, !messageValid);
 
       if (!nameValid || !emailValid || !messageValid) {
-        setStatus('Please fill in every field with a valid value.', true);
+        const invalid = !nameValid ? name : !emailValid ? email : message;
+        setStatus(!nameValid ? 'Enter at least two characters for your name.'
+          : !emailValid ? 'Enter a valid email address.' : 'Enter at least five characters for your message.', true);
+        invalid.focus();
         return;
       }
 
@@ -264,15 +291,12 @@
 
       const href = `mailto:${MAIL_TO}?subject=${encodeURIComponent(subject.value)}&body=${encodeURIComponent(body)}`;
 
-      setStatus('Opening your email client…', false);
+      setStatus('If no draft opens, copy your message and use the email address below.', false);
       window.location.href = href;
-
-      window.setTimeout(() => {
-        setStatus(`If nothing opened, email ${MAIL_TO} directly.`, false);
-      }, 1600);
     });
 
     form.addEventListener('input', (event) => {
+      setStatus('', false);
       if (event.target.matches('input, textarea')) markField(event.target, false);
     });
   }

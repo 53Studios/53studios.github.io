@@ -9,8 +9,73 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_US">
   <meta property="og:title" content="53Studios · Independent Game Developer">
-  <meta property="og:description" content="Solo indie studio shipping mobile and web games: arcade puzzlers, online RPGs and word adventures.">
+  <meta property="og:description" content="Explore three games by solo developer 53Studios. Play Metro Kaçamağı and Mino ile Kelime Adası in your browser or download Android builds.">
   <meta property="og:url" content="https://53studios.github.io/">
+  <link rel="canonical" href="https://53studios.github.io/">
+  <meta property="og:site_name" content="53Studios">
+  <meta property="og:image" content="https://53studios.github.io/assets/oyun-metro.jpg">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="500">
+  <meta property="og:image:alt" content="Metro Kaçamağı cover art">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="53Studios · Independent Game Developer">
+  <meta name="twitter:description" content="Explore three games by solo developer 53Studios. Play Metro Kaçamağı and Mino ile Kelime Adası in your browser or download Android builds.">
+  <meta name="twitter:image" content="https://53studios.github.io/assets/oyun-metro.jpg">
+  <meta name="twitter:image:alt" content="Metro Kaçamağı cover art">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://53studios.github.io/#studio",
+      "name": "53Studios",
+      "url": "https://53studios.github.io/"
+    },
+    {
+      "@type": "VideoGame",
+      "name": "Metro Kaçamağı",
+      "url": "https://53studios.github.io/#game-metro",
+      "image": "https://53studios.github.io/assets/oyun-metro.jpg",
+      "author": {
+        "@id": "https://53studios.github.io/#studio"
+      },
+      "gamePlatform": [
+        "Android",
+        "Web"
+      ],
+      "creativeWorkStatus": "Closed beta"
+    },
+    {
+      "@type": "VideoGame",
+      "name": "Krazgard Online RPG",
+      "url": "https://53studios.github.io/#game-krazgard",
+      "image": "https://53studios.github.io/assets/oyun-krazgard.jpg",
+      "author": {
+        "@id": "https://53studios.github.io/#studio"
+      },
+      "gamePlatform": [
+        "Android"
+      ],
+      "creativeWorkStatus": "In development"
+    },
+    {
+      "@type": "VideoGame",
+      "name": "Mino ile Kelime Adası",
+      "url": "https://53studios.github.io/#game-mino",
+      "image": "https://53studios.github.io/assets/oyun-mino.jpg",
+      "author": {
+        "@id": "https://53studios.github.io/#studio"
+      },
+      "gamePlatform": [
+        "Android",
+        "Web"
+      ],
+      "creativeWorkStatus": "Coming soon"
+    }
+  ]
+}
+  </script>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,10 +88,15 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="logo" href="#top" aria-label="53Studios, home">
+      <a class="logo" href="#top" title="Home">
         <span class="logo-mark" aria-hidden="true">53</span>
         <span class="logo-text">53Studios<span class="logo-sub">game developer</span></span>
       </a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </button>
       <nav class="site-nav" id="site-nav" aria-label="Main menu">
         <ul class="nav-list">
           <li><a href="#games">Games</a></li>
@@ -36,15 +106,10 @@
           <li><a class="nav-cta" href="#contact">Get in touch</a></li>
         </ul>
       </nav>
-      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
-        <span aria-hidden="true"></span>
-        <span aria-hidden="true"></span>
-        <span aria-hidden="true"></span>
-      </button>
     </div>
   </header>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
 
     <!-- HERO -->
     <section class="hero" id="top">
@@ -73,7 +138,7 @@
               <span class="showcase-file" data-apk="metro">metro-kacamagi · build 1.0.10</span>
             </div>
             <div class="showcase-shot">
-              <img src="assets/oyun-metro.jpg" alt="Metro Kaçamağı key art">
+              <img src="assets/oyun-metro.jpg" width="1024" height="500" alt="" fetchpriority="high">
               <span class="badge badge-live">Closed beta</span>
             </div>
             <div class="showcase-meta">
@@ -86,7 +151,7 @@
           </div>
 
           <div class="float-card fc-1">
-            <img src="assets/oyun-krazgard.jpg" alt="">
+            <img src="assets/oyun-krazgard.jpg" width="900" height="502" alt="" loading="lazy">
             <div>
               <strong>Krazgard</strong>
               <span>Online RPG · in development</span>
@@ -94,7 +159,7 @@
           </div>
 
           <div class="float-card fc-2">
-            <img src="assets/oyun-mino.jpg" alt="">
+            <img src="assets/oyun-mino.jpg" width="900" height="439" alt="" loading="lazy">
             <div>
               <strong>Mino</strong>
               <span>Word game · coming soon</span>
@@ -104,6 +169,7 @@
       </div>
     </section>
 
+    <button type="button" class="motion-toggle" hidden>Pause animations</button>
     <!-- RIBBON -->
     <div class="ribbon" aria-hidden="true">
       <div class="ribbon-track" id="ribbon-track"></div>
@@ -115,46 +181,46 @@
         <div class="section-head reveal">
           <p class="section-kicker">In development</p>
           <h2>The games I'm <span class="hl">building</span></h2>
-          <p>Every title below was designed, programmed and published by me. Try the test builds right in the browser or grab the Android package.</p>
+          <p>I design and code all three games. Try Metro or Mino in your browser, or download an Android build.</p>
         </div>
 
         <div class="game-grid">
 
-          <article class="game-card reveal" style="--delay:.0s">
-            <div class="game-art"><img src="assets/oyun-metro.jpg" alt="Metro Kaçamağı game cover" loading="lazy"></div>
+          <article id="game-metro" class="game-card reveal" style="--delay:.0s">
+            <div class="game-art"><img src="assets/oyun-metro.jpg" width="1024" height="500" alt="" decoding="async" loading="lazy"></div>
             <div class="game-top">
               <span class="game-tag tag-wip">Closed beta</span>
               <span class="game-genre">Arcade · Puzzle</span>
             </div>
             <h3>Metro Kaçamağı</h3>
-            <p>Route colourful passengers into the matching carriages across 100 handcrafted levels, 13 station worlds and an isometric 2.5D scene.</p>
+            <p>Route colorful passengers into the matching carriages across 100 handcrafted levels, 13 station worlds and an isometric 2.5D scene.</p>
             <ul class="game-specs">
               <li>Flutter</li><li>100 levels</li><li>Android + Web</li>
             </ul>
             <div class="project-actions">
-              <a class="game-play" href="metro/index.html" target="_blank" rel="noopener">Play in browser <span aria-hidden="true">▶</span></a>
-              <a class="game-play ghost" href="surumler/metro-kacamagi-v1.0.10.apk" download data-apk="metro">Download APK <span aria-hidden="true">⬇</span></a>
+              <a class="game-play" href="metro/index.html" aria-label="Play in browser — Metro Kaçamağı (opens in a new tab)" target="_blank" rel="noopener">Play in browser <span aria-hidden="true">▶</span></a>
+              <a class="game-play ghost" href="surumler/metro-kacamagi-v1.0.10.apk" download data-apk="metro">Download APK<span class="sr-only"> for Metro Kaçamağı</span> <span aria-hidden="true">⬇</span></a>
             </div>
           </article>
 
-          <article class="game-card reveal" style="--delay:.08s">
-            <div class="game-art"><img src="assets/oyun-krazgard.jpg" alt="Krazgard Online RPG game cover" loading="lazy"></div>
+          <article id="game-krazgard" class="game-card reveal" style="--delay:.08s">
+            <div class="game-art"><img src="assets/oyun-krazgard.jpg" width="900" height="502" alt="" decoding="async" loading="lazy"></div>
             <div class="game-top">
               <span class="game-tag tag-wip">In development</span>
               <span class="game-genre">Action RPG</span>
             </div>
             <h3>Krazgard Online RPG</h3>
-            <p>A persistent online world with quests, exploration and character progression — built native on Android with a Supabase backend.</p>
+            <p>A persistent online world with quests, exploration and character progression — built natively for Android with a Supabase backend.</p>
             <ul class="game-specs">
               <li>Kotlin</li><li>Supabase</li><li>Android</li>
             </ul>
             <div class="project-actions">
-              <a class="game-play" href="surumler/krazgard-online-rpg.apk" download data-apk="krazgard">Download APK <span aria-hidden="true">⬇</span></a>
+              <a class="game-play" href="surumler/krazgard-online-rpg.apk" download data-apk="krazgard">Download APK<span class="sr-only"> for Krazgard Online RPG</span> <span aria-hidden="true">⬇</span></a>
             </div>
           </article>
 
-          <article class="game-card reveal" style="--delay:.16s">
-            <div class="game-art"><img src="assets/oyun-mino.jpg" alt="Mino ile Kelime Adası game cover" loading="lazy"></div>
+          <article id="game-mino" class="game-card reveal" style="--delay:.16s">
+            <div class="game-art"><img src="assets/oyun-mino.jpg" width="900" height="439" alt="" decoding="async" loading="lazy"></div>
             <div class="game-top">
               <span class="game-tag tag-next">Coming soon</span>
               <span class="game-genre">Word · Educational</span>
@@ -165,8 +231,8 @@
               <li>HTML5</li><li>5,000 words</li><li>Offline</li>
             </ul>
             <div class="project-actions">
-              <a class="game-play" href="mino/index.html" target="_blank" rel="noopener">Play in browser <span aria-hidden="true">▶</span></a>
-              <a class="game-play ghost" href="surumler/mino-ile-kelime-adasi-1.0.0.apk" download data-apk="mino">Download APK <span aria-hidden="true">⬇</span></a>
+              <a class="game-play" href="mino/index.html" aria-label="Play in browser — Mino ile Kelime Adası (opens in a new tab)" target="_blank" rel="noopener">Play in browser <span aria-hidden="true">▶</span></a>
+              <a class="game-play ghost" href="surumler/mino-ile-kelime-adasi-1.0.0.apk" download data-apk="mino">Download APK<span class="sr-only"> for Mino ile Kelime Adası</span> <span aria-hidden="true">⬇</span></a>
             </div>
           </article>
 
@@ -227,12 +293,13 @@
     </section>
 
     <!-- ABOUT -->
+    <div id="hakkimizda" tabindex="-1"></div>
     <section class="section" id="about">
       <div class="container about-inner">
         <div class="about-copy reveal">
           <p class="section-kicker">About</p>
           <h2>One developer, <span class="hl">end to end</span>.</h2>
-          <p>I'm an independent game developer behind 53Studios. I design the systems, write the code, build the store assets and press publish — the whole pipeline, from a blank project folder to a playable build.</p>
+          <p>I'm the independent game developer behind 53Studios. I design the systems, write the code, build the store assets and press publish — the whole pipeline, from a blank project folder to a playable build.</p>
           <p>My games lean toward tight, readable mechanics: a puzzle you understand in three seconds, a word game that respects your time, an RPG that feels alive. I care about performance, offline play and interfaces that never get in the way.</p>
           <ul class="about-list">
             <li>Full ownership: design, code, art direction, release</li>
@@ -267,7 +334,7 @@
             <span class="tl-dot" aria-hidden="true"></span>
             <div class="tl-body">
               <span class="tl-state">Closed beta</span>
-              <h3>Metro Kaçamağı — closed testing</h3>
+              <h3>Metro Kaçamağı</h3>
               <p>100 levels, 13 station worlds and the isometric 2.5D scene. Playable on the web and as an Android build while testing continues.</p>
             </div>
           </li>
@@ -275,7 +342,7 @@
             <span class="tl-dot" aria-hidden="true"></span>
             <div class="tl-body">
               <span class="tl-state">Coming soon</span>
-              <h3>Mino ile Kelime Adası — release next</h3>
+              <h3>Mino ile Kelime Adası</h3>
               <p>500 levels, 5,000 unique words, five game modes, offline play and Play Billing integration. Final polish before launch.</p>
             </div>
           </li>
@@ -292,13 +359,14 @@
     </section>
 
     <!-- CONTACT -->
+    <div id="iletisim" tabindex="-1"></div>
     <section class="section" id="contact">
       <div class="container">
         <div class="contact-card reveal">
           <div class="contact-copy">
             <p class="section-kicker">Contact</p>
             <h2>Let's build something worth playing.</h2>
-            <p>Publishing a title, porting a build, or need a developer who can own a project end to end? Send a message — I usually reply within 1–2 days.</p>
+            <p>Need help publishing a game, porting a build or developing a project from scratch? Send a message — I usually reply within 1–2 days.</p>
             <ul class="contact-points">
               <li>Publishing &amp; distribution</li>
               <li>Porting &amp; optimization</li>
@@ -306,7 +374,7 @@
             </ul>
           </div>
 
-          <form class="contact-form" id="contact-form" novalidate>
+          <form class="contact-form" id="contact-form" hidden>
             <div class="field-row">
               <label class="field">
                 <span>Name</span>
@@ -334,13 +402,15 @@
               <textarea name="message" id="cf-message" rows="4" placeholder="Tell me a little about the project…" required></textarea>
             </label>
 
+            <p class="form-alt">Your email app will open a draft. Review it and press Send there.</p>
             <div class="form-footer">
-              <button class="btn btn-primary" type="submit">Send message</button>
+              <button class="btn btn-primary" type="submit">Open email draft</button>
               <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
             </div>
 
-            <p class="form-alt">or email directly: <a href="mailto:hello.53studios@gmail.com">hello.53studios@gmail.com</a></p>
+            <p class="form-alt">Email directly: <a href="mailto:hello.53studios@gmail.com">hello.53studios@gmail.com</a></p>
           </form>
+          <noscript><a href="mailto:hello.53studios@gmail.com">hello.53studios@gmail.com</a></noscript>
         </div>
       </div>
     </section>
@@ -348,7 +418,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <a class="logo" href="#top" aria-label="53Studios, home">
+      <a class="logo" href="#top" title="Home">
         <span class="logo-mark" aria-hidden="true">53</span>
         <span class="logo-text">53Studios<span class="logo-sub">game developer</span></span>
       </a>
