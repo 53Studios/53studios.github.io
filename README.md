@@ -14,7 +14,6 @@ Portfolio and release site for **53Studios**, an independent game developer. Eng
 | `style.css` | Original light theme — still used by the browser game hub |
 | `oyunlar.html` | Browser game hub (Turkish), uses `style.css` + `oyun-merkezi.css` |
 | `oyun-merkezi.css` / `oyun-merkezi.js` | Game hub layout and the mini-game library |
-| `games.js` | Mini games from the previous version of the landing page (kept for reference) |
 | `assets/` | Game key art, cover images, favicon |
 | `surumler/` | Android builds (APK) offered for download |
 | `metro/`, `mino/` | Playable browser builds of the shipped games |
@@ -84,7 +83,7 @@ This repo is designed so an assistant (ChatGPT, Claude, etc.) can edit it with n
 
 - **No build step.** Every page is plain HTML + CSS + vanilla JS. Edit a file, open `index.html` in a browser, done.
 - **One source per concern.** Main site = `index.html` + `site.css` + `script.js`. Browser game hub = `oyunlar.html` + `style.css` + `oyun-merkezi.css` + `oyun-merkezi.js`.
-- **Careful with shared files.** `style.css` is the legacy light theme still used by `oyunlar.html` and the mini-games. Changing it affects the hub, not the main site. Don't delete `games.js`, `oyun-merkezi.*`, `metro/`, `mino/` or `surumler/` — they are linked assets.
+- **Careful with shared files.** `style.css` is the legacy light theme still used by `oyunlar.html` and the mini-games. Changing it affects the hub, not the main site. Don't delete `oyun-merkezi.*`, `metro/`, `mino/` or `surumler/` — they are linked assets.
 - **Turkish is intentional in the hub.** `oyunlar.html` and the mini-games are Turkish; the main site is English.
 - **APK links update themselves** from `surumler/` (see above) — don't hard-code versions in the HTML by hand unless you mean to.
 - **Check before pushing:** open the page, watch the browser console for errors, and confirm images/APKs under `assets/` and `surumler/` still resolve.
