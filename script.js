@@ -159,7 +159,7 @@
 
   if (document.querySelector('[data-apk]')) {
     const API_URL = 'https://api.github.com/repos/53Studios/53studios.github.io/contents/surumler';
-    const CACHE_KEY = 'apk-list-v3';
+    const CACHE_KEY = 'apk-list-v4';
     const CACHE_TTL = 10 * 60 * 1000;
 
     const versionParts = (name) => (name.match(/\d+/g) || []).map(Number);
