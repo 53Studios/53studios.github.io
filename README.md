@@ -10,13 +10,8 @@ Portfolio and release site for **53Studios**, an independent game developer. Eng
 | --- | --- |
 | `index.html` | The main site: hero, games, tech, about, roadmap, contact |
 | `site.css` | Styles for the main site (dark theme) |
-| `script.js` | Mobile menu, scroll reveal, marquee, counters, contact form, APK auto-sync |
-| `style.css` | Original light theme — still used by the browser game hub |
-| `oyunlar.html` | Browser game hub (Turkish), uses `style.css` + `oyun-merkezi.css` |
-| `oyun-merkezi.css` / `oyun-merkezi.js` | Game hub layout and the mini-game library |
+| `script.js` | Mobile menu, scroll reveal, marquee, counters, contact form |
 | `assets/` | Game key art, cover images, favicon |
-| `surumler/` | Android builds (APK) offered for download |
-| `metro/`, `mino/` | Playable browser builds of the shipped games |
 
 ## Sections
 
@@ -37,20 +32,6 @@ Push to GitHub and GitHub Pages republishes in a few minutes.
 
 - Repo: <https://github.com/53Studios/53studios.github.io>
 - Address: <https://53studios.github.io/> (the repo name makes it the site root)
-
-## Uploading a new APK
-
-Drop the build into `surumler/` and push — the site picks it up automatically. No HTML edits needed.
-
-**File naming (prefix must match):**
-
-| Game | Prefix | Example |
-| --- | --- | --- |
-| Metro Kaçamağı | `metro-kacamagi` | `metro-kacamagi-v1.1.0.apk` |
-| Krazgard Online RPG | `krazgard` | `krazgard-v0.4.0.apk` |
-| Mino ile Kelime Adası | `mino` | `mino-ile-kelime-adasi-v1.1.0.apk` |
-
-The page asks GitHub for the folder listing, compares the version numbers and points the download button at the highest one (result is cached for 10 minutes in the browser). If the request fails, the last static link keeps working.
 
 ## Customise
 
@@ -82,8 +63,5 @@ The roadmap section is plain HTML — add, remove or reword `li.tl-item` blocks 
 This repo is designed so an assistant (ChatGPT, Claude, etc.) can edit it with no tooling:
 
 - **No build step.** Every page is plain HTML + CSS + vanilla JS. Edit a file, open `index.html` in a browser, done.
-- **One source per concern.** Main site = `index.html` + `site.css` + `script.js`. Browser game hub = `oyunlar.html` + `style.css` + `oyun-merkezi.css` + `oyun-merkezi.js`.
-- **Careful with shared files.** `style.css` is the legacy light theme still used by `oyunlar.html` and the mini-games. Changing it affects the hub, not the main site. Don't delete `oyun-merkezi.*`, `metro/`, `mino/` or `surumler/` — they are linked assets.
-- **Turkish is intentional in the hub.** `oyunlar.html` and the mini-games are Turkish; the main site is English.
-- **APK links update themselves** from `surumler/` (see above) — don't hard-code versions in the HTML by hand unless you mean to.
-- **Check before pushing:** open the page, watch the browser console for errors, and confirm images/APKs under `assets/` and `surumler/` still resolve.
+- **One source per concern.** Main site = `index.html` + `site.css` + `script.js`.
+- **Check before pushing:** open the page, watch the browser console for errors, and confirm images under `assets/` still resolve.
