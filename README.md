@@ -1,6 +1,6 @@
 # 53Studios — indie game developer site
 
-Portfolio and release site for **53Studios**, an independent game developer. English, dark theme, single static page — no build step, no framework.
+Portfolio and release site for **53Studios**, an independent game developer. Turkish, dark theme, single static page — no build step, no framework.
 
 **Live site:** <https://53studios.github.io/>
 

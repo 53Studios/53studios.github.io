@@ -20,13 +20,13 @@
     const closeNav = () => {
       siteNav.classList.remove('is-open');
       navToggle.setAttribute('aria-expanded', 'false');
-      navToggle.setAttribute('aria-label', 'Open menu');
+      navToggle.setAttribute('aria-label', 'Menüyü aç');
     };
 
     navToggle.addEventListener('click', () => {
       const isOpen = siteNav.classList.toggle('is-open');
       navToggle.setAttribute('aria-expanded', String(isOpen));
-      navToggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+      navToggle.setAttribute('aria-label', isOpen ? 'Menüyü kapat' : 'Menüyü aç');
     });
 
     siteNav.addEventListener('click', (event) => {
@@ -76,20 +76,20 @@
       toggle.hidden = false;
       toggle.addEventListener('click', () => {
         const paused = document.body.classList.toggle('paused');
-        toggle.textContent = paused ? 'Resume animations' : 'Pause animations';
+        toggle.textContent = paused ? 'Animasyonları sürdür' : 'Animasyonları duraklat';
       });
     }
     const words = [
-      'indie game dev',
+      'bağımsız oyun geliştirme',
       'flutter',
+      'unity',
       'kotlin',
       'html5',
       'arcade',
       'rpg',
-      'word games',
-      'offline first',
-      'android + web',
-      'ship it'
+      'kelime oyunları',
+      'çevrim dışı öncelikli',
+      'android + web'
     ];
     const copy = words.map((word) => `<span>${word}</span>`).join('');
     ribbonTrack.innerHTML = copy + copy;
@@ -187,22 +187,22 @@
 
       if (!nameValid || !emailValid || !messageValid) {
         const invalid = !nameValid ? name : !emailValid ? email : message;
-        setStatus(!nameValid ? 'Enter at least two characters for your name.'
-          : !emailValid ? 'Enter a valid email address.' : 'Enter at least five characters for your message.', true);
+        setStatus(!nameValid ? 'Adınız için en az iki karakter girin.'
+          : !emailValid ? 'Geçerli bir e-posta adresi girin.' : 'Mesajınız için en az beş karakter girin.', true);
         invalid.focus();
         return;
       }
 
       const body = [
-        `Name: ${name.value.trim()}`,
-        `Email: ${email.value.trim()}`,
+        `Ad: ${name.value.trim()}`,
+        `E-posta: ${email.value.trim()}`,
         '',
         message.value.trim()
       ].join('\n');
 
       const href = `mailto:${MAIL_TO}?subject=${encodeURIComponent(subject.value)}&body=${encodeURIComponent(body)}`;
 
-      setStatus('If no draft opens, copy your message and use the email address below.', false);
+      setStatus('Taslak açılmazsa mesajınızı kopyalayıp aşağıdaki e-posta adresini kullanabilirsiniz.', false);
       window.location.href = href;
     });
 
